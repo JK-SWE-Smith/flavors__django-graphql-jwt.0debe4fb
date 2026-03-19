@@ -39,7 +39,7 @@ def jwt_payload(user, context=None):
 def jwt_encode(payload, context=None):
     return jwt.encode(
         payload,
-        jwt_settings.JWT_PRIVATE_KEY or jwt_settings.JWT_SECRET_KEY,
+        jwt_settings.JWT_SECRET_KEY or jwt_settings.JWT_PRIVATE_KEY,
         jwt_settings.JWT_ALGORITHM,
     )
 
