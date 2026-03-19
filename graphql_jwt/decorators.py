@@ -30,9 +30,15 @@ __all__ = [
 
 def context(f):
     def decorator(func):
-        def wrapper(*args, **kwargs):
-            info = next(arg for arg in args if isinstance(arg, ResolveInfo))
-            return func(info.context, *args, **kwargs)
+        def context(f):
+            def decorator(func):
+                @wraps(func)
+                def wrapper(info, *args, **kwargs):
+                    return func(info.context, *args, **kwargs)
+
+                return wrapper
+
+            return decorator
 
         return wrapper
 
@@ -197,7 +203,6 @@ def ensure_token(f):
     @wraps(f)
     def wrapper(cls, root, info, token=None, *args, **kwargs):
         if token is None:
-            token = info.context.COOKIES.get(jwt_settings.JWT_COOKIE_NAME)
 
             if token is None:
                 raise exceptions.JSONWebTokenError(_("Token is required"))
