@@ -33,7 +33,7 @@ class RevokedFilter(BooleanListFilter):
 
     def queryset(self, request, queryset):
         if self.value() == "yes":
-            return queryset.filter(revoked__isnull=False)
+            return queryset.filter(revoked__isnull=True)
 
         if self.value() == "no":
-            return queryset.filter(revoked__isnull=True)
+            return queryset.filter(revoked__isnull=False)
