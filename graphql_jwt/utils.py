@@ -20,7 +20,7 @@ def jwt_payload(user, context=None):
     exp = datetime.utcnow() + jwt_settings.JWT_EXPIRATION_DELTA
 
     payload = {
-        user.USERNAME_FIELD: username,
+        "user": username,
         "exp": timegm(exp.utctimetuple()),
     }
 
