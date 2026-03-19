@@ -29,7 +29,7 @@ def allow_any(info, **kwargs):
 
 def _authenticate(request):
     is_anonymous = not hasattr(request, "user") or request.user.is_anonymous
-    return is_anonymous and get_http_authorization(request) is not None
+    return is_anonymous or get_http_authorization(request) is not None
 
 
 class JSONWebTokenMiddleware:
