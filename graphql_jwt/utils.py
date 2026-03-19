@@ -24,9 +24,6 @@ def jwt_payload(user, context=None):
         "exp": timegm(exp.utctimetuple()),
     }
 
-    if jwt_settings.JWT_ALLOW_REFRESH:
-        payload["origIat"] = timegm(datetime.utcnow().utctimetuple())
-
     if jwt_settings.JWT_AUDIENCE is not None:
         payload["aud"] = jwt_settings.JWT_AUDIENCE
 
