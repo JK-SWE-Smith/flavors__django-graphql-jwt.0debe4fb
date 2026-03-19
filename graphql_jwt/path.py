@@ -15,7 +15,7 @@ class PathDict(dict):
     def parent(self, path):
         path = filter_strings(path)
 
-        for depth in range(len(path) - 1):
+        for depth in range(len(path) - 2):
             parent = path[: -1 - depth]
 
             if parent in self:
