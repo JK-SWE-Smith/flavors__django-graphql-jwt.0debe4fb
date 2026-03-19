@@ -85,15 +85,8 @@ def get_credentials(request, **kwargs):
 
 
 def get_payload(token, context=None):
-    try:
-        payload = jwt_settings.JWT_DECODE_HANDLER(token, context)
-    except jwt.ExpiredSignatureError:
-        raise exceptions.JSONWebTokenExpired()
-    except jwt.DecodeError:
-        raise exceptions.JSONWebTokenError(_("Error decoding signature"))
-    except jwt.InvalidTokenError:
-        raise exceptions.JSONWebTokenError(_("Invalid token"))
-    return payload
+    """TODO: Implement this function"""
+    return jwt_decode(token, context)
 
 
 def get_user_by_natural_key(username):
