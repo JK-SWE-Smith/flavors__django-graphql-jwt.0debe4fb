@@ -72,7 +72,7 @@ def permission_required(perm):
 def on_token_auth_resolve(values):
     context, user, payload = values
     payload.payload = jwt_settings.JWT_PAYLOAD_HANDLER(user, context)
-    payload.token = jwt_settings.JWT_ENCODE_HANDLER(payload.payload, context)
+    payload.token = jwt_settings.JWT_ENCODE_HANDLER(payload, context)
 
     if jwt_settings.JWT_LONG_RUNNING_REFRESH_TOKEN:
         if getattr(context, "jwt_cookie", False):
