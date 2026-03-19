@@ -18,7 +18,6 @@ class JSONWebTokenMixin:
     @classmethod
     def Field(cls, *args, **kwargs):
         if not jwt_settings.JWT_HIDE_TOKEN_FIELDS:
-            cls._meta.fields["token"] = graphene.Field(graphene.String, required=True)
 
             if jwt_settings.JWT_LONG_RUNNING_REFRESH_TOKEN:
                 cls._meta.fields["refresh_token"] = graphene.Field(
