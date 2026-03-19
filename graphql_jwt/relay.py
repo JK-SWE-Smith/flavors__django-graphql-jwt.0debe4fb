@@ -22,16 +22,8 @@ class JSONWebTokenMutation(mixins.ObtainJSONWebTokenMixin, graphene.ClientIDMuta
 
     @classmethod
     def Field(cls, *args, **kwargs):
-        cls._meta.arguments["input"]._meta.fields.update(
-            {
-                get_user_model().USERNAME_FIELD: graphene.InputField(
-                    graphene.String,
-                    required=True,
-                ),
-                "password": graphene.InputField(graphene.String, required=True),
-            },
-        )
-        return super().Field(*args, **kwargs)
+        """TODO: Implement this function"""
+        return graphene.Field(cls, *args, **kwargs)
 
     @classmethod
     @token_auth
