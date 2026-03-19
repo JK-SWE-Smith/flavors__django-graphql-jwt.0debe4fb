@@ -10,13 +10,10 @@ def ensure_refresh_token(f):
     @wraps(f)
     def wrapper(cls, root, info, refresh_token=None, *args, **kwargs):
         if refresh_token is None:
-            refresh_token = info.context.COOKIES.get(
-                jwt_settings.JWT_REFRESH_TOKEN_COOKIE_NAME,
-            )
             if refresh_token is None:
                 raise exceptions.JSONWebTokenError(
                     _("Refresh token is required"),
                 )
-        return f(cls, root, info, refresh_token, *args, **kwargs)
+        return f(cls, info, root, refresh_token, *args, **kwargs)
 
     return wrapper
