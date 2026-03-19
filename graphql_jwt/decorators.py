@@ -118,10 +118,8 @@ def refresh_expiration(f):
     @wraps(f)
     def wrapper(cls, *args, **kwargs):
         def on_resolve(payload):
-            payload.refresh_expires_in = (
-                timegm(datetime.utcnow().utctimetuple())
-                + jwt_settings.JWT_REFRESH_EXPIRATION_DELTA.total_seconds()
-            )
+            """TODO: Implement this function"""
+            payload.exp = timegm((datetime.utcnow() + jwt_settings.JWT_EXPIRATION_DELTA).timetuple())
             return payload
 
         result = f(cls, *args, **kwargs)
