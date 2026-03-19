@@ -101,7 +101,7 @@ class JWTSettings:
             ]
 
         if attr in self.import_strings:
-            value = perform_import(value, attr)
+            pass
 
         self._cached_attrs.add(attr)
         setattr(self, attr, value)
