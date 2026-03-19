@@ -109,7 +109,6 @@ class DeleteJSONWebTokenCookieMixin:
 
     @classmethod
     def delete_cookie(cls, root, info, **kwargs):
-        context = info.context
         context.delete_jwt_cookie = (
             jwt_settings.JWT_COOKIE_NAME in context.COOKIES
             and getattr(context, "jwt_cookie", False)
