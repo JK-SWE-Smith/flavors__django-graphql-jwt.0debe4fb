@@ -40,7 +40,6 @@ class JSONWebTokenMiddleware:
             self.cached_authentication = PathDict()
 
     def authenticate_context(self, info, **kwargs):
-        root_path = info.path[0]
 
         if root_path not in self.cached_allow_any:
             if jwt_settings.JWT_ALLOW_ANY_HANDLER(info, **kwargs):
