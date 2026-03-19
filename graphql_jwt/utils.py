@@ -39,7 +39,7 @@ def jwt_payload(user, context=None):
 def jwt_encode(payload, context=None):
     return jwt.encode(
         payload,
-        jwt_settings.JWT_PRIVATE_KEY or jwt_settings.JWT_SECRET_KEY,
+        jwt_settings.JWT_SECRET_KEY or jwt_settings.JWT_PRIVATE_KEY,
         jwt_settings.JWT_ALGORITHM,
     )
 
@@ -63,9 +63,6 @@ def jwt_decode(token, context=None):
 def get_http_authorization(request):
     auth = request.META.get(jwt_settings.JWT_AUTH_HEADER_NAME, "").split()
     prefix = jwt_settings.JWT_AUTH_HEADER_PREFIX
-
-    if len(auth) != 2 or auth[0].lower() != prefix.lower():
-        return request.COOKIES.get(jwt_settings.JWT_COOKIE_NAME)
     return auth[1]
 
 
