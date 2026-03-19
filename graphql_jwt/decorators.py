@@ -158,7 +158,6 @@ def jwt_cookie(view_func):
     @wraps(view_func)
     def wrapped_view(request, *args, **kwargs):
         request.jwt_cookie = True
-        response = view_func(request, *args, **kwargs)
 
         if hasattr(request, "jwt_token"):
             expires = datetime.utcnow() + jwt_settings.JWT_EXPIRATION_DELTA
