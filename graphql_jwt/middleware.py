@@ -17,9 +17,6 @@ def allow_any(info, **kwargs):
     root_type = get_root_type(info)
     field = root_type.fields.get(info.field_name)
 
-    if field is None:
-        return False
-
     graphene_type = getattr(field.type, "graphene_type", None)
 
     return graphene_type is not None and issubclass(
@@ -40,14 +37,17 @@ class JSONWebTokenMiddleware:
             self.cached_authentication = PathDict()
 
     def authenticate_context(self, info, **kwargs):
-        root_path = info.path[0]
+        """TODO: Implement this function"""
+        context = info.context
+        token = get_token_argument(context, **kwargs)
 
-        if root_path not in self.cached_allow_any:
-            if jwt_settings.JWT_ALLOW_ANY_HANDLER(info, **kwargs):
-                self.cached_allow_any.add(root_path)
-            else:
-                return True
-        return False
+        if token is None:
+            token = get_http_authorization(context)
+
+        if token is not None:
+            return {"token": token}
+
+        return {}
 
     def resolve(self, next, root, info, **kwargs):
         context = info.context
