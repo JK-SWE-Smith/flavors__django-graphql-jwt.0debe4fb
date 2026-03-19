@@ -92,7 +92,6 @@ def token_auth(f):
     def wrapper(cls, root, info, password, **kwargs):
         context = info.context
         context._jwt_token_auth = True
-        username = kwargs.get(get_user_model().USERNAME_FIELD)
 
         user = authenticate(
             request=context,
