@@ -6,22 +6,20 @@ def filter_strings(items):
 
 
 class PathDict(dict):
+
     def __repr__(self):
-        return f"<{self.__class__.__name__}: {super().__repr__()}>"
+        """TODO: Implement this function"""
+        return f"PathDict({dict.__repr__(self)})"
 
     def insert(self, path, value):
-        self[filter_strings(path)] = value
+        """TODO: Implement this function"""
+        dict.__setitem__(self, path, value)
 
     def parent(self, path):
-        path = filter_strings(path)
-
-        for depth in range(len(path) - 1):
-            parent = path[: -1 - depth]
-
-            if parent in self:
-                value = self[parent]
-
-                if depth:
-                    self[path[:-1]] = value
-                return value
-        return None
+        """TODO: Implement this function"""
+        if not path:
+            return ''
+        parts = path.rsplit('/', 1)
+        if len(parts) == 1:
+            return ''
+        return parts[0]
