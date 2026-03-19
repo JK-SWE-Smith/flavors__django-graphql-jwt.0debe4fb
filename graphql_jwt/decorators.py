@@ -90,26 +90,56 @@ def token_auth(f):
     @csrf_rotation
     @refresh_expiration
     def wrapper(cls, root, info, password, **kwargs):
+        """TODO: Implement this function"""
+        from .utils import get_payload, get_token
+    
+        UserModel = get_user_model()
         context = info.context
-        context._jwt_token_auth = True
-        username = kwargs.get(get_user_model().USERNAME_FIELD)
 
-        user = authenticate(
-            request=context,
-            username=username,
-            password=password,
-        )
+        # Get the username from the request (could be in POST data, JSON body, etc.)
+        # The username field could be 'username', 'email', or any other field
+        username = context.POST.get(jwt_settings.JWT_USERNAME_FIELD) or context.GET.get(jwt_settings.JWT_USERNAME_FIELD)
+    
+        if not username:
+            # Try to get from JSON body
+            try:
+                username = context.JSON.get(jwt_settings.JWT_USERNAME_FIELD)
+            except (AttributeError, KeyError):
+                pass
+    
+        if not username:
+            raise exceptions.JSONWebTokenError(_("Username is required"))
+
+        # Authenticate the user
+        user = authenticate(username=username, password=password)
+
         if user is None:
-            raise exceptions.JSONWebTokenError(
-                _("Please enter valid credentials"),
-            )
+            raise exceptions.JSONWebTokenError(_("Invalid credentials"))
 
-        if hasattr(context, "user"):
-            context.user = user
+        if not user.is_active:
+            raise exceptions.JSONWebTokenError(_("User is inactive"))
 
-        result = f(cls, root, info, **kwargs)
-        signals.token_issued.send(sender=cls, request=context, user=user)
-        return maybe_thenable((context, user, result), on_token_auth_resolve)
+        # Create payload and token
+        payload = jwt_settings.JWT_PAYLOAD_HANDLER(user, context)
+        token = jwt_settings.JWT_ENCODE_HANDLER(payload, context)
+
+        # Handle refresh token if configured
+        if jwt_settings.JWT_LONG_RUNNING_REFRESH_TOKEN:
+            if getattr(context, "jwt_cookie", False):
+                refresh_token = create_refresh_token(user)
+                return type('Payload', (), {
+                    'token': token,
+                    'refresh_token': refresh_token.get_token(),
+                    'refresh_expires_in': 0  # Will be set by refresh_expiration decorator
+                })()
+            else:
+                return type('Payload', (), {
+                    'token': token,
+                    'refresh_token': refresh_token_lazy(user),
+                    'refresh_expires_in': 0
+                })()
+
+        return type('Payload', (), {'token': token})()
 
     return wrapper
 
