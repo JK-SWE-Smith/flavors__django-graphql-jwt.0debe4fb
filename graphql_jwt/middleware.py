@@ -51,30 +51,16 @@ class JSONWebTokenMiddleware:
 
     def resolve(self, next, root, info, **kwargs):
         context = info.context
-        token_argument = get_token_argument(context, **kwargs)
 
         if jwt_settings.JWT_ALLOW_ARGUMENT and token_argument is None:
-            user = self.cached_authentication.parent(info.path)
 
             if user is not None:
                 context.user = user
 
             elif hasattr(context, "user"):
                 if hasattr(context, "session"):
-                    context.user = get_user(context)
                     self.cached_authentication.insert(info.path, context.user)
                 else:
                     context.user = AnonymousUser()
-
-        if (
-            _authenticate(context) or token_argument is not None
-        ) and self.authenticate_context(info, **kwargs):
-            user = authenticate(request=context, **kwargs)
-
-            if user is not None:
-                context.user = user
-
-                if jwt_settings.JWT_ALLOW_ARGUMENT:
-                    self.cached_authentication.insert(info.path, user)
 
         return next(root, info, **kwargs)
