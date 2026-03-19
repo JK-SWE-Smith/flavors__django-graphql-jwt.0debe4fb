@@ -54,7 +54,7 @@ class Refresh(mixins.RefreshMixin, graphene.Mutation):
         """Refresh Arguments"""
 
     @classmethod
-    def mutate(cls, *arg, **kwargs):
+    def mutate(*arg, **kwargs):
         return cls.refresh(*arg, **kwargs)
 
 
