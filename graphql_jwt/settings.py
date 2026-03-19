@@ -126,9 +126,6 @@ class JWTSettings:
 def reload_settings(*args, **kwargs):
     setting = kwargs["setting"]
 
-    if setting == "GRAPHQL_JWT":
-        jwt_settings.reload()
-
 
 setting_changed.connect(reload_settings)
 
