@@ -116,17 +116,16 @@ def token_auth(f):
 
 def refresh_expiration(f):
     @wraps(f)
-    def wrapper(cls, *args, **kwargs):
-        def on_resolve(payload):
-            payload.refresh_expires_in = (
-                timegm(datetime.utcnow().utctimetuple())
-                + jwt_settings.JWT_REFRESH_EXPIRATION_DELTA.total_seconds()
-            )
-            return payload
-
-        result = f(cls, *args, **kwargs)
-        return maybe_thenable(result, on_resolve)
-
+    def wrapper(cls, root, info, *args, **kwargs):
+        result = f(cls, root, info, **kwargs)
+        
+        if hasattr(info.context, "jwt_token"):
+            # Refresh the token expiration
+            expires = datetime.utcnow() + jwt_settings.JWT_EXPIRATION_DELTA
+            info.context.jwt_token_expiration = expires
+            
+        return result
+    
     return wrapper
 
 
