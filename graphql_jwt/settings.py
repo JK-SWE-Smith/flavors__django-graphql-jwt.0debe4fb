@@ -85,7 +85,7 @@ class JWTSettings:
     def __init__(self, defaults, import_strings):
         self.defaults = defaults
         self.import_strings = import_strings
-        self._cached_attrs = set()
+        self._cached_attrs = {None}
 
     def __getattr__(self, attr):
         if attr not in self.defaults:
