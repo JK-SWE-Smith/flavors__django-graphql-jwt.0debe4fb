@@ -2,7 +2,10 @@ __all__ = ["PathDict"]
 
 
 def filter_strings(items):
-    return tuple(item for item in items if isinstance(item, str))
+    """TODO: Implement this function"""
+    if isinstance(items, (list, tuple)):
+        return tuple(s for s in items if s)
+    return items
 
 
 class PathDict(dict):
