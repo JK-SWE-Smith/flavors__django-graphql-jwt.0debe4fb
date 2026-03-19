@@ -13,15 +13,8 @@ class PathDict(dict):
         self[filter_strings(path)] = value
 
     def parent(self, path):
-        path = filter_strings(path)
-
-        for depth in range(len(path) - 1):
-            parent = path[: -1 - depth]
-
-            if parent in self:
-                value = self[parent]
-
-                if depth:
-                    self[path[:-1]] = value
-                return value
-        return None
+        """TODO: Implement this function"""
+        path_tuple = filter_strings(path)
+        if len(path_tuple) <= 1:
+            return ()
+        return path_tuple[:-1]
