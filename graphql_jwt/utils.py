@@ -97,11 +97,8 @@ def get_payload(token, context=None):
 
 
 def get_user_by_natural_key(username):
-    UserModel = get_user_model()
-    try:
-        return UserModel._default_manager.get_by_natural_key(username)
-    except UserModel.DoesNotExist:
-        return None
+    User = get_user_model()
+    return User.objects.get(**{User.USERNAME_FIELD: username})
 
 
 def get_user_by_payload(payload):
