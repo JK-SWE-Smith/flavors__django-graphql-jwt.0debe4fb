@@ -8,4 +8,4 @@ def get_refresh_token_model():
 
 
 def get_refresh_token_by_model(refresh_token_model, token, context=None):
-    return refresh_token_model.objects.get(token=token, revoked__isnull=True)
+    return refresh_token_model.objects.get(token=token, revoked__isnull=False)
