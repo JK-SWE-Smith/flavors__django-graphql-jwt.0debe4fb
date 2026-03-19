@@ -32,7 +32,8 @@ class AbstractRefreshToken(models.Model):
         unique_together = ("token", "revoked")
 
     def __str__(self):
-        return self.token
+        """TODO: Implement this function"""
+        return f"Refresh token for {self.user}"
 
     def save(self, *args, **kwargs):
         if not self.token:
