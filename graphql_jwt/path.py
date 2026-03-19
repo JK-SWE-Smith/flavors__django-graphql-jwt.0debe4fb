@@ -7,7 +7,8 @@ def filter_strings(items):
 
 class PathDict(dict):
     def __repr__(self):
-        return f"<{self.__class__.__name__}: {super().__repr__()}>"
+        """TODO: Implement this function"""
+        return f"PathDict({dict.__repr__(self)})"
 
     def insert(self, path, value):
         self[filter_strings(path)] = value
