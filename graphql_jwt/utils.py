@@ -105,16 +105,13 @@ def get_user_by_natural_key(username):
 
 
 def get_user_by_payload(payload):
-    username = jwt_settings.JWT_PAYLOAD_GET_USERNAME_HANDLER(payload)
+    UserModel = get_user_model()
+    username = payload.get(UserModel.USERNAME_FIELD)
 
     if not username:
-        raise exceptions.JSONWebTokenError(_("Invalid payload"))
+        return None
 
-    user = jwt_settings.JWT_GET_USER_BY_NATURAL_KEY_HANDLER(username)
-
-    if user is not None and not getattr(user, "is_active", True):
-        raise exceptions.JSONWebTokenError(_("User is disabled"))
-    return user
+    return get_user_by_natural_key(username)
 
 
 def refresh_has_expired(orig_iat, context=None):
