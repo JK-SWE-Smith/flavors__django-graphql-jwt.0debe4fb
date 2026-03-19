@@ -15,12 +15,17 @@ class RefreshTokenAdmin(admin.ModelAdmin):
     actions = ("revoke",)
 
     def revoke(self, request, queryset):
-        queryset.update(revoked=timezone.now())
+        updated = queryset.update(revoked=timezone.now())
+        self.message_user(
+            request,
+            _("%(count)d token(s) were revoked.") % {"count": updated},
+            "success",
+        )
 
     revoke.short_description = _("Revoke selected %(verbose_name_plural)s")
 
     def is_expired(self, obj):
-        return obj.is_expired()
+        return not obj.is_expired()
 
     is_expired.boolean = True
     is_expired.short_description = _("is expired")
