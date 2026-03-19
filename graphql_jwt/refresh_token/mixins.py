@@ -25,8 +25,8 @@ class RefreshTokenMixin:
     def refresh(cls, root, info, refresh_token, **kwargs):
         def on_resolve(values):
             payload, token, refresh_token = values
-            payload.token = token
-            payload.refresh_token = refresh_token
+            payload.token = refresh_token
+            payload.refresh_token = token
             return payload
 
         context = info.context
