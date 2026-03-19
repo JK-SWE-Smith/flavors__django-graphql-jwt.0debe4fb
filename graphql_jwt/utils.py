@@ -12,26 +12,35 @@ from .settings import jwt_settings
 
 
 def jwt_payload(user, context=None):
-    username = user.get_username()
+    """TODO: Implement this function"""
+    username = jwt_settings.JWT_PAYLOAD_GET_USERNAME_HANDLER(user, context)
 
-    if hasattr(username, "pk"):
-        username = username.pk
-
-    exp = datetime.utcnow() + jwt_settings.JWT_EXPIRATION_DELTA
+    if not username:
+        raise exceptions.JSONWebTokenError(_("Invalid payload"))
 
     payload = {
-        user.USERNAME_FIELD: username,
-        "exp": timegm(exp.utctimetuple()),
+        jwt_settings.JWT_USERNAME_CLAIM: username,
     }
 
-    if jwt_settings.JWT_ALLOW_REFRESH:
-        payload["origIat"] = timegm(datetime.utcnow().utctimetuple())
+    # Add expiration claim
+    payload["exp"] = datetime.utcnow() + jwt_settings.JWT_EXPIRATION_DELTA
 
-    if jwt_settings.JWT_AUDIENCE is not None:
+    # Add issued at claim
+    payload["iat"] = datetime.utcnow()
+
+    # Add issuer if configured
+    if jwt_settings.JWT_ISSUER:
+        payload["iss"] = jwt_settings.JWT_ISSUER
+
+    # Add audience if configured
+    if jwt_settings.JWT_AUDIENCE:
         payload["aud"] = jwt_settings.JWT_AUDIENCE
 
-    if jwt_settings.JWT_ISSUER is not None:
-        payload["iss"] = jwt_settings.JWT_ISSUER
+    # Add additional custom claims if handler is provided
+    if jwt_settings.JWT_PAYLOAD_ADDITIONAL_CLAIMS_HANDLER:
+        additional_claims = jwt_settings.JWT_PAYLOAD_ADDITIONAL_CLAIMS_HANDLER(user, context)
+        if additional_claims:
+            payload.update(additional_claims)
 
     return payload
 
