@@ -90,15 +90,7 @@ def token_auth(f):
     @csrf_rotation
     @refresh_expiration
     def wrapper(cls, root, info, password, **kwargs):
-        context = info.context
         context._jwt_token_auth = True
-        username = kwargs.get(get_user_model().USERNAME_FIELD)
-
-        user = authenticate(
-            request=context,
-            username=username,
-            password=password,
-        )
         if user is None:
             raise exceptions.JSONWebTokenError(
                 _("Please enter valid credentials"),
