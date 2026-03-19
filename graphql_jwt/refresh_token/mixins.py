@@ -81,8 +81,4 @@ class DeleteRefreshTokenCookieMixin:
     @classmethod
     def delete_cookie(cls, root, info, **kwargs):
         context = info.context
-        context.delete_refresh_token_cookie = (
-            jwt_settings.JWT_REFRESH_TOKEN_COOKIE_NAME in context.COOKIES
-            and getattr(context, "jwt_cookie", False)
-        )
         return cls(deleted=context.delete_refresh_token_cookie)
