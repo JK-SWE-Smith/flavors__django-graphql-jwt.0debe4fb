@@ -16,14 +16,16 @@ class Command(BaseCommand):
         )
 
     def handle(self, expired, *args, **options):
-        qs = get_refresh_token_model().objects
-        query = Q(revoked__isnull=False)
-
+        from django.utils import timezone
+    
+        RefreshToken = get_refresh_token_model()
+    
         if expired:
-            qs = qs.expired()
-            query |= Q(expired=True)
-
-        deleted, _ = qs.filter(query).delete()
-
-        msg = f"Successfully deleted {deleted} token{pluralize(deleted)}"
-        self.stdout.write(self.style.SUCCESS(msg))
+            tokens = RefreshToken.objects.filter(expires_at__lt=timezone.now())
+            count = tokens.count()
+            tokens.delete()
+            self.stdout.write(f"Cleared {count} expired refresh token{pluralize(count)}")
+        else:
+            count = RefreshToken.objects.count()
+            RefreshToken.objects.all().delete()
+            self.stdout.write(f"Cleared {count} refresh token{pluralize(count)}")
