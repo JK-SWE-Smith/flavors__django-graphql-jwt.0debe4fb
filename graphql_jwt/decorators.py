@@ -29,14 +29,11 @@ __all__ = [
 
 
 def context(f):
-    def decorator(func):
-        def wrapper(*args, **kwargs):
-            info = next(arg for arg in args if isinstance(arg, ResolveInfo))
-            return func(info.context, *args, **kwargs)
-
-        return wrapper
-
-    return decorator
+    """TODO: Implement this function"""
+    @wraps(f)
+    def wrapper(root, info, *args, **kwargs):
+        return f(info.context, *args, **kwargs)
+    return wrapper
 
 
 def user_passes_test(test_func, exc=exceptions.PermissionDenied):
