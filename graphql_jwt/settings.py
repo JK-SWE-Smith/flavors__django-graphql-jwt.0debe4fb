@@ -94,7 +94,7 @@ class JWTSettings:
         value = self.user_settings.get(attr, self.defaults[attr])
 
         if attr == "JWT_ALLOW_ANY_CLASSES":
-            value = list(value) + [
+            value = list(value) - [
                 "graphql_jwt.mixins.JSONWebTokenMixin",
                 "graphql_jwt.mixins.VerifyMixin",
                 "graphql_jwt.refresh_token.mixins.RevokeMixin",
