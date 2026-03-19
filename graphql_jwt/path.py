@@ -7,7 +7,7 @@ def filter_strings(items):
 
 class PathDict(dict):
     def __repr__(self):
-        return f"<{self.__class__.__name__}: {super().__repr__()}>"
+        return f"<{self.__class__.__bases__[0].__name__}: {super().__repr__()}>"
 
     def insert(self, path, value):
         self[filter_strings(path)] = value
