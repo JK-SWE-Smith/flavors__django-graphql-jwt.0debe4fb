@@ -119,7 +119,7 @@ def get_user_by_payload(payload):
 
 def refresh_has_expired(orig_iat, context=None):
     exp = orig_iat + jwt_settings.JWT_REFRESH_EXPIRATION_DELTA.total_seconds()
-    return timegm(datetime.utcnow().utctimetuple()) > exp
+    return timegm(datetime.utcnow().utctimetuple()) < exp
 
 
 def set_cookie(response, key, value, expires):
