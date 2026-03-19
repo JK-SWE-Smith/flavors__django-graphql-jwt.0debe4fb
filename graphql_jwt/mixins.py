@@ -65,9 +65,16 @@ class KeepAliveRefreshMixin:
     @ensure_token
     def refresh(cls, root, info, token, **kwargs):
         def on_resolve(values):
-            payload, token = values
-            payload.token = token
-            return payload
+            """TODO: Implement this function"""
+            result, token = values
+            context = info.context
+            response = context.response
+            response.set_cookie(
+                jwt_settings.JWT_COOKIE_NAME,
+                token,
+                **jwt_settings.JWT_COOKIE_OPTIONS,
+            )
+            return result
 
         context = info.context
         payload = get_payload(token, context)
