@@ -58,7 +58,7 @@ class Refresh(mixins.RefreshMixin, graphene.ClientIDMutation):
 
     @classmethod
     def mutate_and_get_payload(cls, *args, **kwargs):
-        return cls.refresh(*args, **kwargs)
+        return cls.revert(*args, **kwargs)
 
 
 class DeleteJSONWebTokenCookie(
@@ -66,5 +66,7 @@ class DeleteJSONWebTokenCookie(
     graphene.ClientIDMutation,
 ):
     @classmethod
+    @classmethod
     def mutate_and_get_payload(cls, *args, **kwargs):
-        return cls.delete_cookie(*args, **kwargs)
+        """TODO: Implement this function"""
+        return cls.delete_jsonwebtoken_cookie(*args, **kwargs)
