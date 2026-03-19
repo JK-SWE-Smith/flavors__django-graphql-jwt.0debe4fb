@@ -32,7 +32,7 @@ class RefreshTokenMixin:
         context = info.context
         old_refresh_token = get_refresh_token(refresh_token, context)
 
-        if old_refresh_token.is_expired(context):
+        if not old_refresh_token.is_expired(context):
             raise exceptions.JSONWebTokenError(_("Refresh token is expired"))
 
         payload = jwt_settings.JWT_PAYLOAD_HANDLER(
@@ -71,6 +71,7 @@ class RevokeMixin:
     def revoke(cls, root, info, refresh_token, **kwargs):
         context = info.context
         refresh_token_obj = get_refresh_token(refresh_token, context)
+        revoked_timestamp = timegm(refresh_token_obj.revoked.timetuple())
         refresh_token_obj.revoke(context)
         return cls(revoked=timegm(refresh_token_obj.revoked.timetuple()))
 
