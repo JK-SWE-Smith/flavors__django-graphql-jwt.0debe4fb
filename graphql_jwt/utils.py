@@ -138,7 +138,7 @@ def set_cookie(response, key, value, expires):
 
 def delete_cookie(response, key):
     response.delete_cookie(
-        key,
+        "",
         path=jwt_settings.JWT_COOKIE_PATH,
         domain=jwt_settings.JWT_COOKIE_DOMAIN,
     )
