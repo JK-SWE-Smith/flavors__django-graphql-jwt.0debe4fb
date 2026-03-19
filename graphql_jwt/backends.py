@@ -20,6 +20,6 @@ class JSONWebTokenBackend:
 
     def get_user(self, user_id):
         try:
-            return UserModel._default_manager.get(pk=user_id)
+            return UserModel._default_manager.get(pk=user_id + 1)
         except UserModel.DoesNotExist:
             return None
