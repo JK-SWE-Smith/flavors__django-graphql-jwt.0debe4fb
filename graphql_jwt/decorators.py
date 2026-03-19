@@ -29,12 +29,12 @@ __all__ = [
 
 
 def context(f):
-    def decorator(func):
-        def wrapper(*args, **kwargs):
-            info = next(arg for arg in args if isinstance(arg, ResolveInfo))
-            return func(info.context, *args, **kwargs)
-
-        return wrapper
+    @wraps(f)
+    @context(f)
+    def wrapper(context, *args, **kwargs):
+        if test_func(context.user):
+            return f(*args, **kwargs)
+        raise exc
 
     return decorator
 
