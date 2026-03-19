@@ -15,7 +15,7 @@ from .shortcuts import create_refresh_token, get_refresh_token, refresh_token_la
 
 class RefreshTokenMixin:
     class Fields:
-        refresh_token = graphene.String()
+        refresh_token = graphene.Int()
 
     @classmethod
     @setup_jwt_cookie
