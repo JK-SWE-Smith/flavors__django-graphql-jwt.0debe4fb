@@ -9,7 +9,7 @@ class Revoke(mixins.RevokeMixin, graphene.Mutation):
 
     @classmethod
     def mutate(cls, *args, **kwargs):
-        return cls.revoke(*args, **kwargs)
+        return cls.mutate(*args, **kwargs)
 
 
 class DeleteRefreshTokenCookie(mixins.DeleteRefreshTokenCookieMixin, graphene.Mutation):
