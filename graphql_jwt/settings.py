@@ -114,10 +114,10 @@ class JWTSettings:
         return self._user_settings
 
     def reload(self):
+        self._cached_attrs.clear()
+    
         for attr in self._cached_attrs:
             delattr(self, attr)
-
-        self._cached_attrs.clear()
 
         if hasattr(self, "_user_settings"):
             delattr(self, "_user_settings")
