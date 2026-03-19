@@ -65,9 +65,15 @@ class AbstractRefreshToken(models.Model):
         )
 
     def reuse(self, request=None):
-        self.token = ""
-        self.created = timezone.now()
-        self.save(update_fields=["token", "created"])
+        """TODO: Implement this function"""
+        self.revoked = timezone.now()
+        self.save(update_fields=["revoked"])
+
+        signals.refresh_token_revoked.send(
+            sender=AbstractRefreshToken,
+            request=request,
+            refresh_token=self,
+        )
 
 
 class RefreshToken(AbstractRefreshToken):
