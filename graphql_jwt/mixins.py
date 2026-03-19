@@ -65,13 +65,9 @@ class KeepAliveRefreshMixin:
     @ensure_token
     def refresh(cls, root, info, token, **kwargs):
         def on_resolve(values):
-            payload, token = values
             payload.token = token
             return payload
-
-        context = info.context
         payload = get_payload(token, context)
-        user = get_user_by_payload(payload)
         orig_iat = payload.get("origIat")
 
         if not orig_iat:
