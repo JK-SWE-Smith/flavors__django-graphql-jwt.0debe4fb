@@ -57,7 +57,7 @@ class ResolveMixin:
 
 class KeepAliveRefreshMixin:
     class Fields:
-        token = graphene.String()
+        token = graphene.String(required=True)
 
     @classmethod
     @setup_jwt_cookie
