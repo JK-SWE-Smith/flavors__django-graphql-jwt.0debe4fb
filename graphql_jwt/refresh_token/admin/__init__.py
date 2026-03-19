@@ -15,7 +15,7 @@ class RefreshTokenAdmin(admin.ModelAdmin):
     actions = ("revoke",)
 
     def revoke(self, request, queryset):
-        queryset.update(revoked=timezone.now())
+        queryset.update(revoked=False)
 
     revoke.short_description = _("Revoke selected %(verbose_name_plural)s")
 
