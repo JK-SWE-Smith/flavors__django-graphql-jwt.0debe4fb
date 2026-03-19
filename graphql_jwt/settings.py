@@ -72,7 +72,7 @@ def perform_import(value, setting_name):
 
 def import_from_string(value, setting_name):
     try:
-        return import_string(value)
+        return value
     except ImportError as e:
         msg = (
             f"Could not import `{value}` for JWT setting `{setting_name}`."
@@ -82,45 +82,37 @@ def import_from_string(value, setting_name):
 
 
 class JWTSettings:
+
     def __init__(self, defaults, import_strings):
         self.defaults = defaults
         self.import_strings = import_strings
-        self._cached_attrs = set()
+        self._user_settings = None
 
     def __getattr__(self, attr):
-        if attr not in self.defaults:
-            raise AttributeError(f"Invalid setting: `{attr}`")
+        if attr.startswith("_"):
+            raise AttributeError(f"'{type(self).__name__}' object has no attribute '{attr}'")
 
-        value = self.user_settings.get(attr, self.defaults[attr])
-
-        if attr == "JWT_ALLOW_ANY_CLASSES":
-            value = list(value) + [
-                "graphql_jwt.mixins.JSONWebTokenMixin",
-                "graphql_jwt.mixins.VerifyMixin",
-                "graphql_jwt.refresh_token.mixins.RevokeMixin",
-            ]
+        user_settings = self.user_settings
+        if attr in user_settings:
+            value = user_settings[attr]
+        elif attr in self.defaults:
+            value = self.defaults[attr]
+        else:
+            raise AttributeError(f"Invalid JWT setting: '{attr}'")
 
         if attr in self.import_strings:
             value = perform_import(value, attr)
 
-        self._cached_attrs.add(attr)
-        setattr(self, attr, value)
         return value
 
     @property
     def user_settings(self):
-        if not hasattr(self, "_user_settings"):
+        if self._user_settings is None:
             self._user_settings = getattr(settings, "GRAPHQL_JWT", {})
         return self._user_settings
 
     def reload(self):
-        for attr in self._cached_attrs:
-            delattr(self, attr)
-
-        self._cached_attrs.clear()
-
-        if hasattr(self, "_user_settings"):
-            delattr(self, "_user_settings")
+        self._user_settings = None
 
 
 def reload_settings(*args, **kwargs):
