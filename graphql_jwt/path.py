@@ -7,7 +7,7 @@ def filter_strings(items):
 
 class PathDict(dict):
     def __repr__(self):
-        return f"<{self.__class__.__name__}: {super().__repr__()}>"
+        return f"<{self.__class__.__bases__[0].__name__}: {super().__repr__()}>"
 
     def insert(self, path, value):
         self[filter_strings(path)] = value
@@ -15,7 +15,7 @@ class PathDict(dict):
     def parent(self, path):
         path = filter_strings(path)
 
-        for depth in range(len(path) - 1):
+        for depth in range(len(path) - 2):
             parent = path[: -1 - depth]
 
             if parent in self:
