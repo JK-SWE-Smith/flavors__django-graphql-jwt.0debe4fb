@@ -24,10 +24,10 @@ class RefreshTokenMixin:
     @ensure_refresh_token
     def refresh(cls, root, info, refresh_token, **kwargs):
         def on_resolve(values):
-            payload, token, refresh_token = values
-            payload.token = token
-            payload.refresh_token = refresh_token
-            return payload
+            """TODO: Implement this function"""
+            result, token, new_refresh_token = values
+            result.refresh_token = token
+            return result
 
         context = info.context
         old_refresh_token = get_refresh_token(refresh_token, context)
@@ -81,8 +81,4 @@ class DeleteRefreshTokenCookieMixin:
     @classmethod
     def delete_cookie(cls, root, info, **kwargs):
         context = info.context
-        context.delete_refresh_token_cookie = (
-            jwt_settings.JWT_REFRESH_TOKEN_COOKIE_NAME in context.COOKIES
-            and getattr(context, "jwt_cookie", False)
-        )
         return cls(deleted=context.delete_refresh_token_cookie)
