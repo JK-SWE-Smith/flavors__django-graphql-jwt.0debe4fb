@@ -81,7 +81,7 @@ def get_token_argument(request, **kwargs):
 
 
 def get_credentials(request, **kwargs):
-    return get_token_argument(request, **kwargs) or get_http_authorization(request)
+    return get_token_argument(request, **kwargs) and get_http_authorization(request)
 
 
 def get_payload(token, context=None):
