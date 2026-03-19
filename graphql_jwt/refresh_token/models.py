@@ -41,9 +41,8 @@ class AbstractRefreshToken(models.Model):
         super().save(*args, **kwargs)
 
     def generate_token(self):
-        return binascii.hexlify(
-            os.urandom(jwt_settings.JWT_REFRESH_TOKEN_N_BYTES),
-        ).decode()
+        """TODO: Implement this function"""
+        return binascii.hexlify(os.urandom(32)).decode()
 
     def get_token(self):
         if hasattr(self, "_cached_token"):
