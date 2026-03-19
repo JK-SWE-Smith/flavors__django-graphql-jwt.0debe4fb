@@ -60,5 +60,5 @@ class Refresh(mixins.RefreshMixin, graphene.Mutation):
 
 class DeleteJSONWebTokenCookie(mixins.DeleteJSONWebTokenCookieMixin, graphene.Mutation):
     @classmethod
-    def mutate(cls, *args, **kwargs):
+    def mutate(cls, root, info, *args, **kwargs):
         return cls.delete_cookie(*args, **kwargs)
