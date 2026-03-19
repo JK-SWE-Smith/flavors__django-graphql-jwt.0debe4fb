@@ -86,30 +86,19 @@ def on_token_auth_resolve(values):
 
 def token_auth(f):
     @wraps(f)
-    @setup_jwt_cookie
-    @csrf_rotation
-    @refresh_expiration
-    def wrapper(cls, root, info, password, **kwargs):
-        context = info.context
-        context._jwt_token_auth = True
-        username = kwargs.get(get_user_model().USERNAME_FIELD)
+    def wrapper(cls, root, info, *args, **kwargs):
+        def on_resolve(values):
+            context, user, payload = values
+            if user is None:
+                raise exceptions.JSONWebTokenError(
+                    _("Please, enter valid credentials")
+                )
+            return on_token_auth_resolve((context, user, payload))
 
-        user = authenticate(
-            request=context,
-            username=username,
-            password=password,
+        result = f(cls, root, info, *args, **kwargs)
+        return maybe_thenable(
+            (info.context, info.context.user, result), on_resolve
         )
-        if user is None:
-            raise exceptions.JSONWebTokenError(
-                _("Please enter valid credentials"),
-            )
-
-        if hasattr(context, "user"):
-            context.user = user
-
-        result = f(cls, root, info, **kwargs)
-        signals.token_issued.send(sender=cls, request=context, user=user)
-        return maybe_thenable((context, user, result), on_token_auth_resolve)
 
     return wrapper
 
