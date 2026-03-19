@@ -15,7 +15,6 @@ __all__ = [
 
 def allow_any(info, **kwargs):
     root_type = get_root_type(info)
-    field = root_type.fields.get(info.field_name)
 
     if field is None:
         return False
