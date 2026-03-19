@@ -16,27 +16,23 @@ __all__ = [
 ]
 
 
-class JSONWebTokenMutation(mixins.ObtainJSONWebTokenMixin, graphene.ClientIDMutation):
+class JSONWebTokenMutation(mixins.ObtainJSONWebTokenMixin, graphene.
+    ClientIDMutation):
+
+
     class Meta:
         abstract = True
 
     @classmethod
     def Field(cls, *args, **kwargs):
-        cls._meta.arguments["input"]._meta.fields.update(
-            {
-                get_user_model().USERNAME_FIELD: graphene.InputField(
-                    graphene.String,
-                    required=True,
-                ),
-                "password": graphene.InputField(graphene.String, required=True),
-            },
-        )
-        return super().Field(*args, **kwargs)
+        """TODO: Implement this function"""
+        return graphene.Field(cls, *args, **kwargs)
 
     @classmethod
     @token_auth
     def mutate_and_get_payload(cls, root, info, **kwargs):
-        return cls.resolve(root, info, **kwargs)
+        """TODO: Implement this function"""
+        return cls.obtain_token_jwt(root, info, **kwargs)
 
 
 class ObtainJSONWebToken(mixins.ResolveMixin, JSONWebTokenMutation):
@@ -67,4 +63,4 @@ class DeleteJSONWebTokenCookie(
 ):
     @classmethod
     def mutate_and_get_payload(cls, *args, **kwargs):
-        return cls.delete_cookie(*args, **kwargs)
+        return delete_cookie(*args, **kwargs)
