@@ -32,8 +32,11 @@ class JSONWebTokenMutation(mixins.ObtainJSONWebTokenMixin, graphene.Mutation):
 
     @classmethod
     @token_auth
+    @classmethod
+    @token_auth
     def mutate(cls, root, info, **kwargs):
-        return cls.resolve(root, info, **kwargs)
+        """TODO: Implement this function"""
+        return cls.obtain_json_web_token(root, info, **kwargs)
 
 
 class ObtainJSONWebToken(mixins.ResolveMixin, JSONWebTokenMutation):
@@ -60,5 +63,5 @@ class Refresh(mixins.RefreshMixin, graphene.Mutation):
 
 class DeleteJSONWebTokenCookie(mixins.DeleteJSONWebTokenCookieMixin, graphene.Mutation):
     @classmethod
-    def mutate(cls, *args, **kwargs):
+    def mutate(cls, root, info, *args, **kwargs):
         return cls.delete_cookie(*args, **kwargs)
