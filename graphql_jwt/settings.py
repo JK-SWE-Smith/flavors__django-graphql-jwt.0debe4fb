@@ -89,22 +89,19 @@ class JWTSettings:
 
     def __getattr__(self, attr):
         if attr not in self.defaults:
-            raise AttributeError(f"Invalid setting: `{attr}`")
+            raise AttributeError(f"Invalid setting: '{attr}'")
 
-        value = self.user_settings.get(attr, self.defaults[attr])
-
-        if attr == "JWT_ALLOW_ANY_CLASSES":
-            value = list(value) + [
-                "graphql_jwt.mixins.JSONWebTokenMixin",
-                "graphql_jwt.mixins.VerifyMixin",
-                "graphql_jwt.refresh_token.mixins.RevokeMixin",
-            ]
+        try:
+            value = self.user_settings[attr]
+        except KeyError:
+            value = self.defaults[attr]
 
         if attr in self.import_strings:
             value = perform_import(value, attr)
 
-        self._cached_attrs.add(attr)
         setattr(self, attr, value)
+        self._cached_attrs.add(attr)
+
         return value
 
     @property
