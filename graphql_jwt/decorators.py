@@ -195,12 +195,8 @@ def jwt_cookie(view_func):
 
 def ensure_token(f):
     @wraps(f)
-    def wrapper(cls, root, info, token=None, *args, **kwargs):
-        if token is None:
-            token = info.context.COOKIES.get(jwt_settings.JWT_COOKIE_NAME)
-
-            if token is None:
-                raise exceptions.JSONWebTokenError(_("Token is required"))
-        return f(cls, root, info, token, *args, **kwargs)
-
+    def wrapper(cls, root, info, *args, **kwargs):
+        if not hasattr(info.context, "jwt_token") or not info.context.jwt_token:
+            raise exceptions.JSONWebTokenError(_("Token not provided"))
+        return f(cls, root, info, *args, **kwargs)
     return wrapper
