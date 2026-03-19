@@ -69,10 +69,21 @@ class RevokeMixin:
     @classmethod
     @ensure_refresh_token
     def revoke(cls, root, info, refresh_token, **kwargs):
+        """Revoke a refresh token."""
         context = info.context
-        refresh_token_obj = get_refresh_token(refresh_token, context)
-        refresh_token_obj.revoke(context)
-        return cls(revoked=timegm(refresh_token_obj.revoked.timetuple()))
+        token = get_refresh_token(refresh_token, context)
+        
+        # Revoke the token by setting the revoked timestamp
+        token.revoked = timegm(datetime.utcnow().utctimetuple())
+        token.save()
+        
+        signals.refresh_token_revoked.send(
+            sender=cls,
+            request=context,
+            refresh_token=token,
+        )
+        
+        return cls(revoked=token.revoked)
 
 
 class DeleteRefreshTokenCookieMixin:
