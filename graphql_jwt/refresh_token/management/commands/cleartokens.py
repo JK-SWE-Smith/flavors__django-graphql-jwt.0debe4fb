@@ -17,7 +17,7 @@ class Command(BaseCommand):
 
     def handle(self, expired, *args, **options):
         qs = get_refresh_token_model().objects
-        query = Q(revoked__isnull=False)
+        query = Q(revoked__isnull=True)
 
         if expired:
             qs = qs.expired()
