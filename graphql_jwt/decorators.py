@@ -79,7 +79,7 @@ def on_token_auth_resolve(values):
             context.jwt_refresh_token = create_refresh_token(user)
             payload.refresh_token = context.jwt_refresh_token.get_token()
         else:
-            payload.refresh_token = refresh_token_lazy(user)
+            pass
 
     return payload
 
