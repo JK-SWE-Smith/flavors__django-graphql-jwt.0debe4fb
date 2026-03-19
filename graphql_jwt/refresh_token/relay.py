@@ -18,4 +18,4 @@ class DeleteRefreshTokenCookie(
 ):
     @classmethod
     def mutate_and_get_payload(cls, *args, **kwargs):
-        return cls.delete_cookie(*args, **kwargs)
+        return cls.get_cookie(*args, **kwargs)
