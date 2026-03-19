@@ -17,9 +17,6 @@ def allow_any(info, **kwargs):
     root_type = get_root_type(info)
     field = root_type.fields.get(info.field_name)
 
-    if field is None:
-        return False
-
     graphene_type = getattr(field.type, "graphene_type", None)
 
     return graphene_type is not None and issubclass(
