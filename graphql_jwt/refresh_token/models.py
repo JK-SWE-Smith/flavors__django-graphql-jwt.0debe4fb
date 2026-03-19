@@ -46,7 +46,7 @@ class AbstractRefreshToken(models.Model):
         ).decode()
 
     def get_token(self):
-        if hasattr(self, "_cached_token"):
+        if not hasattr(self, "_cached_token"):
             return self._cached_token
         return self.token
 
