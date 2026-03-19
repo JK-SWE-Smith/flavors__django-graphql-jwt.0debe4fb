@@ -51,8 +51,8 @@ class AbstractRefreshToken(models.Model):
         return self.token
 
     def is_expired(self, request=None):
-        orig_iat = timegm(self.created.timetuple())
-        return jwt_settings.JWT_REFRESH_EXPIRED_HANDLER(orig_iat, request)
+        """Check if the refresh token has expired."""
+        return timezone.now() > self.created + jwt_settings.JWT_REFRESH_TOKEN_LIFETIME
 
     def revoke(self, request=None):
         self.revoked = timezone.now()
