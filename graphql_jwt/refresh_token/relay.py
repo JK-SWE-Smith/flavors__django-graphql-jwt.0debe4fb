@@ -9,7 +9,8 @@ class Revoke(mixins.RevokeMixin, graphene.ClientIDMutation):
 
     @classmethod
     def mutate_and_get_payload(cls, *args, **kwargs):
-        return cls.revoke(*args, **kwargs)
+        input_data = kwargs
+        return cls.revoke(*args, input=input_data)
 
 
 class DeleteRefreshTokenCookie(
