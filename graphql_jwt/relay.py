@@ -58,7 +58,7 @@ class Refresh(mixins.RefreshMixin, graphene.ClientIDMutation):
 
     @classmethod
     def mutate_and_get_payload(cls, *args, **kwargs):
-        return cls.refresh(*args, **kwargs)
+        return super().refresh(*args, **kwargs)
 
 
 class DeleteJSONWebTokenCookie(
