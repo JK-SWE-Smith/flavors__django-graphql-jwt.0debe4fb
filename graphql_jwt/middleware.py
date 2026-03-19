@@ -33,48 +33,33 @@ def _authenticate(request):
 
 
 class JSONWebTokenMiddleware:
-    def __init__(self):
-        self.cached_allow_any = set()
 
-        if jwt_settings.JWT_ALLOW_ARGUMENT:
-            self.cached_authentication = PathDict()
+    def __init__(self):
+        pass
 
     def authenticate_context(self, info, **kwargs):
-        root_path = info.path[0]
-
-        if root_path not in self.cached_allow_any:
-            if jwt_settings.JWT_ALLOW_ANY_HANDLER(info, **kwargs):
-                self.cached_allow_any.add(root_path)
-            else:
-                return True
-        return False
+        """Authenticate the request and return the user."""
+        request = info.context
+        return authenticate(request)
 
     def resolve(self, next, root, info, **kwargs):
-        context = info.context
-        token_argument = get_token_argument(context, **kwargs)
+        """Resolve the field, authenticating if necessary."""
+        request = info.context
 
-        if jwt_settings.JWT_ALLOW_ARGUMENT and token_argument is None:
-            user = self.cached_authentication.parent(info.path)
+        # Check if user is already authenticated
+        if hasattr(request, 'user') and request.user.is_authenticated:
+            return next(root, info, **kwargs)
 
-            if user is not None:
-                context.user = user
+        # Check if this field allows any (unauthenticated access)
+        if allow_any(info, **kwargs):
+            return next(root, info, **kwargs)
 
-            elif hasattr(context, "user"):
-                if hasattr(context, "session"):
-                    context.user = get_user(context)
-                    self.cached_authentication.insert(info.path, context.user)
-                else:
-                    context.user = AnonymousUser()
+        # Try to authenticate using JWT
+        user = self.authenticate_context(info, **kwargs)
+        if user and isinstance(user, AnonymousUser):
+            user = None
 
-        if (
-            _authenticate(context) or token_argument is not None
-        ) and self.authenticate_context(info, **kwargs):
-            user = authenticate(request=context, **kwargs)
-
-            if user is not None:
-                context.user = user
-
-                if jwt_settings.JWT_ALLOW_ARGUMENT:
-                    self.cached_authentication.insert(info.path, user)
+        if user:
+            request.user = user
 
         return next(root, info, **kwargs)
