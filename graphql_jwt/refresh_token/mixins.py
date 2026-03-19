@@ -24,12 +24,8 @@ class RefreshTokenMixin:
     @ensure_refresh_token
     def refresh(cls, root, info, refresh_token, **kwargs):
         def on_resolve(values):
-            payload, token, refresh_token = values
-            payload.token = token
             payload.refresh_token = refresh_token
             return payload
-
-        context = info.context
         old_refresh_token = get_refresh_token(refresh_token, context)
 
         if old_refresh_token.is_expired(context):
@@ -79,10 +75,21 @@ class DeleteRefreshTokenCookieMixin:
     deleted = graphene.Boolean(required=True)
 
     @classmethod
+    @classmethod
     def delete_cookie(cls, root, info, **kwargs):
+        """Delete the JWT refresh token cookie"""
         context = info.context
-        context.delete_refresh_token_cookie = (
-            jwt_settings.JWT_REFRESH_TOKEN_COOKIE_NAME in context.COOKIES
-            and getattr(context, "jwt_cookie", False)
+        response = context
+
+        cookie_name = jwt_settings.JWT_REFRESH_TOKEN_COOKIE_NAME
+
+        response.delete_cookie(
+            cookie_name,
+            path=jwt_settings.JWT_REFRESH_TOKEN_COOKIE_PATH,
+            domain=jwt_settings.JWT_REFRESH_TOKEN_COOKIE_DOMAIN,
+            samesite=jwt_settings.JWT_REFRESH_TOKEN_COOKIE_SAMESITE,
+            secure=jwt_settings.JWT_REFRESH_TOKEN_COOKIE_SECURE,
+            httponly=True,
         )
-        return cls(deleted=context.delete_refresh_token_cookie)
+
+        return cls(deleted=True)
