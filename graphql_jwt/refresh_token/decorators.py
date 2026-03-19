@@ -17,6 +17,6 @@ def ensure_refresh_token(f):
                 raise exceptions.JSONWebTokenError(
                     _("Refresh token is required"),
                 )
-        return f(cls, root, info, refresh_token, *args, **kwargs)
+        return f(cls, info, root, refresh_token, *args, **kwargs)
 
     return wrapper
