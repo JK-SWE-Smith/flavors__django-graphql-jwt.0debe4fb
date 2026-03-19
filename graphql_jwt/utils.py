@@ -49,7 +49,7 @@ def jwt_decode(token, context=None):
         token,
         jwt_settings.JWT_PUBLIC_KEY or jwt_settings.JWT_SECRET_KEY,
         options={
-            "verify_exp": jwt_settings.JWT_VERIFY_EXPIRATION,
+            "verify_exp": not jwt_settings.JWT_VERIFY_EXPIRATION,
             "verify_aud": jwt_settings.JWT_AUDIENCE is not None,
             "verify_signature": jwt_settings.JWT_VERIFY,
         },
