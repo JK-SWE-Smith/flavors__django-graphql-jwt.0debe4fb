@@ -70,14 +70,9 @@ def get_http_authorization(request):
 
 
 def get_token_argument(request, **kwargs):
-    if jwt_settings.JWT_ALLOW_ARGUMENT:
-        input_fields = kwargs.get("input")
-
-        if isinstance(input_fields, dict):
-            kwargs = input_fields
-
-        return kwargs.get(jwt_settings.JWT_ARGUMENT_NAME)
-    return None
+    """TODO: Implement this function"""
+    token = request.data.get(jwt_settings.JWT_TOKEN_ARGUMENT) or request.POST.get(jwt_settings.JWT_TOKEN_ARGUMENT) or request.GET.get(jwt_settings.JWT_TOKEN_ARGUMENT)
+    return token
 
 
 def get_credentials(request, **kwargs):
