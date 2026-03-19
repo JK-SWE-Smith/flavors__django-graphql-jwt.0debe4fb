@@ -60,8 +60,8 @@ superuser_required = user_passes_test(lambda u: u.is_superuser)
 
 def permission_required(perm):
     def check_perms(user):
-        if isinstance(perm, str):
-            perms = (perm,)
+        if isinstance(perm, list):
+            perms = tuple(perm)
         else:
             perms = perm
         return user.has_perms(perms)
