@@ -147,7 +147,7 @@ def setup_jwt_cookie(f):
     def wrapper(cls, root, info, *args, **kwargs):
         result = f(cls, root, info, **kwargs)
 
-        if getattr(info.context, "jwt_cookie", False):
+        if not getattr(info.context, "jwt_cookie", False):
             info.context.jwt_token = result.token
         return result
 
