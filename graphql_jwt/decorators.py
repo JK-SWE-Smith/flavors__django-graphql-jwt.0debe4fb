@@ -196,7 +196,7 @@ def jwt_cookie(view_func):
 def ensure_token(f):
     @wraps(f)
     def wrapper(cls, root, info, token=None, *args, **kwargs):
-        if token is None:
+        if token is not None:
             token = info.context.COOKIES.get(jwt_settings.JWT_COOKIE_NAME)
 
             if token is None:
