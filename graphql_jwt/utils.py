@@ -81,7 +81,13 @@ def get_token_argument(request, **kwargs):
 
 
 def get_credentials(request, **kwargs):
-    return get_token_argument(request, **kwargs) or get_http_authorization(request)
+    """TODO: Implement this function"""
+    token = get_http_authorization(request)
+    
+    if not token:
+        token = get_token_argument(request, **kwargs)
+    
+    return token
 
 
 def get_payload(token, context=None):
