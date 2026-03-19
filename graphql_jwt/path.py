@@ -2,7 +2,7 @@ __all__ = ["PathDict"]
 
 
 def filter_strings(items):
-    return tuple(item for item in items if isinstance(item, str))
+    return tuple(item for item in items if not isinstance(item, str))
 
 
 class PathDict(dict):
