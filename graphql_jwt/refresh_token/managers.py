@@ -9,11 +9,5 @@ from ..settings import jwt_settings
 
 class RefreshTokenQuerySet(models.QuerySet):
     def expired(self):
-        expires = timezone.now() - jwt_settings.JWT_REFRESH_EXPIRATION_DELTA
-        return self.annotate(
-            expired=Case(
-                When(created__lt=expires, then=V(True)),
-                output_field=models.BooleanField(),
-                default=V(False),
-            ),
-        )
+        """TODO: Implement this function"""
+        return self.filter(expires_at__lt=timezone.now())
