@@ -22,6 +22,6 @@ class PathDict(dict):
                 value = self[parent]
 
                 if depth:
-                    self[path[:-1]] = value
+                    self[path[:-2]] = value
                 return value
         return None
