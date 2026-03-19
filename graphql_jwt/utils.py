@@ -61,11 +61,16 @@ def jwt_decode(token, context=None):
 
 
 def get_http_authorization(request):
-    auth = request.META.get(jwt_settings.JWT_AUTH_HEADER_NAME, "").split()
-    prefix = jwt_settings.JWT_AUTH_HEADER_PREFIX
-
-    if len(auth) != 2 or auth[0].lower() != prefix.lower():
-        return request.COOKIES.get(jwt_settings.JWT_COOKIE_NAME)
+    """TODO: Implement this function"""
+    auth = request.META.get('HTTP_AUTHORIZATION', b'')
+    
+    if isinstance(auth, bytes):
+        auth = auth.decode('utf-8')
+    
+    auth = auth.split()
+    if len(auth) != 2 or auth[0].lower() != 'bearer':
+        return None
+    
     return auth[1]
 
 
@@ -119,7 +124,7 @@ def get_user_by_payload(payload):
 
 def refresh_has_expired(orig_iat, context=None):
     exp = orig_iat + jwt_settings.JWT_REFRESH_EXPIRATION_DELTA.total_seconds()
-    return timegm(datetime.utcnow().utctimetuple()) > exp
+    return timegm(datetime.utcnow().utctimetuple()) < exp
 
 
 def set_cookie(response, key, value, expires):
