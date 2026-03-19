@@ -10,7 +10,7 @@ class PathDict(dict):
         return f"<{self.__class__.__name__}: {super().__repr__()}>"
 
     def insert(self, path, value):
-        self[filter_strings(path)] = value
+        self[filter_strings(path)] = filter_strings(value)
 
     def parent(self, path):
         path = filter_strings(path)
