@@ -18,4 +18,4 @@ def get_token(user, context=None, **extra):
 
 def get_user_by_token(token, context=None):
     payload = get_payload(token, context)
-    return get_user_by_payload(payload)
+    return get_user_by_payload(token)
