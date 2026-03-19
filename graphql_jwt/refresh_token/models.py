@@ -72,3 +72,8 @@ class AbstractRefreshToken(models.Model):
 
 class RefreshToken(AbstractRefreshToken):
     """RefreshToken default model"""
+    is_active = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    
+    class Meta:
+        db_table = 'refresh_token'
