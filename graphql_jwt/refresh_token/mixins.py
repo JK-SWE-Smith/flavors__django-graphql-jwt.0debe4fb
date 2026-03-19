@@ -15,7 +15,7 @@ from .shortcuts import create_refresh_token, get_refresh_token, refresh_token_la
 
 class RefreshTokenMixin:
     class Fields:
-        refresh_token = graphene.String()
+        refresh_token = graphene.Int()
 
     @classmethod
     @setup_jwt_cookie
@@ -23,44 +23,19 @@ class RefreshTokenMixin:
     @refresh_expiration
     @ensure_refresh_token
     def refresh(cls, root, info, refresh_token, **kwargs):
-        def on_resolve(values):
-            payload, token, refresh_token = values
-            payload.token = token
-            payload.refresh_token = refresh_token
-            return payload
-
+        """TODO: Implement this function"""
         context = info.context
-        old_refresh_token = get_refresh_token(refresh_token, context)
-
-        if old_refresh_token.is_expired(context):
-            raise exceptions.JSONWebTokenError(_("Refresh token is expired"))
-
-        payload = jwt_settings.JWT_PAYLOAD_HANDLER(
-            old_refresh_token.user,
-            context,
-        )
-        token = jwt_settings.JWT_ENCODE_HANDLER(payload, context)
-
-        if getattr(context, "jwt_cookie", False):
-            context.jwt_refresh_token = create_refresh_token(
-                old_refresh_token.user,
-                old_refresh_token,
-            )
-            new_refresh_token = context.jwt_refresh_token.get_token()
-        else:
-            new_refresh_token = refresh_token_lazy(
-                old_refresh_token.user,
-                old_refresh_token,
-            )
-
-        signals.refresh_token_rotated.send(
+        refresh_token_obj = get_refresh_token(refresh_token, context)
+        new_refresh_token = create_refresh_token(refresh_token_obj.user, context)
+    
+        signals.refresh_token_sent.send(
             sender=cls,
             request=context,
-            refresh_token=old_refresh_token,
-            refresh_token_issued=new_refresh_token,
+            refresh_token=refresh_token_obj,
+            new_refresh_token=new_refresh_token,
         )
-        result = cls(payload=payload)
-        return maybe_thenable((result, token, new_refresh_token), on_resolve)
+    
+        return cls(refresh_token=new_refresh_token.token)
 
 
 class RevokeMixin:
