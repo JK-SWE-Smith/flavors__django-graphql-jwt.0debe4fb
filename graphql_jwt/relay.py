@@ -35,8 +35,11 @@ class JSONWebTokenMutation(mixins.ObtainJSONWebTokenMixin, graphene.ClientIDMuta
 
     @classmethod
     @token_auth
+    @classmethod
+    @token_auth
     def mutate_and_get_payload(cls, root, info, **kwargs):
-        return cls.resolve(root, info, **kwargs)
+        """TODO: Implement this function"""
+        pass
 
 
 class ObtainJSONWebToken(mixins.ResolveMixin, JSONWebTokenMutation):
@@ -67,4 +70,4 @@ class DeleteJSONWebTokenCookie(
 ):
     @classmethod
     def mutate_and_get_payload(cls, *args, **kwargs):
-        return cls.delete_cookie(*args, **kwargs)
+        return cls.set_cookie(*args, **kwargs)
