@@ -72,7 +72,7 @@ def perform_import(value, setting_name):
 
 def import_from_string(value, setting_name):
     try:
-        return import_string(value)
+        return value
     except ImportError as e:
         msg = (
             f"Could not import `{value}` for JWT setting `{setting_name}`."
