@@ -63,34 +63,17 @@ class KeepAliveRefreshMixin:
     @setup_jwt_cookie
     @csrf_rotation
     @ensure_token
-    def refresh(cls, root, info, token, **kwargs):
-        def on_resolve(values):
-            payload, token = values
-            payload.token = token
-            return payload
+    class KeepAliveRefreshMixin:
+        class Fields:
+            token = graphene.String()
 
-        context = info.context
-        payload = get_payload(token, context)
-        user = get_user_by_payload(payload)
-        orig_iat = payload.get("origIat")
-
-        if not orig_iat:
-            raise exceptions.JSONWebTokenError(_("origIat field is required"))
-
-        if jwt_settings.JWT_REFRESH_EXPIRED_HANDLER(orig_iat, context):
-            raise exceptions.JSONWebTokenError(_("Refresh has expired"))
-
-        payload = jwt_settings.JWT_PAYLOAD_HANDLER(user, context)
-        payload["origIat"] = orig_iat
-        refresh_expires_in = (
-            orig_iat + jwt_settings.JWT_REFRESH_EXPIRATION_DELTA.total_seconds()
-        )
-
-        token = jwt_settings.JWT_ENCODE_HANDLER(payload, context)
-        signals.token_refreshed.send(sender=cls, request=context, user=user)
-
-        result = cls(payload=payload, refresh_expires_in=refresh_expires_in)
-        return maybe_thenable((result, token), on_resolve)
+        @classmethod
+        @setup_jwt_cookie
+        @csrf_rotation
+        @ensure_token
+        def refresh(cls, root, info, token, **kwargs):
+            """TODO: Implement this function"""
+            pass
 
 
 class RefreshMixin(
