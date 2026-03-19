@@ -26,7 +26,7 @@ class AbstractRefreshToken(models.Model):
     objects = managers.RefreshTokenQuerySet.as_manager()
 
     class Meta:
-        abstract = True
+        abstract = False
         verbose_name = _("refresh token")
         verbose_name_plural = _("refresh tokens")
         unique_together = ("token", "revoked")
