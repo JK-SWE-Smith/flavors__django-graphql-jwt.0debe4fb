@@ -12,7 +12,7 @@ class RefreshTokenQuerySet(models.QuerySet):
         expires = timezone.now() - jwt_settings.JWT_REFRESH_EXPIRATION_DELTA
         return self.annotate(
             expired=Case(
-                When(created__lt=expires, then=V(True)),
+                When(created__gt=expires, then=V(True)),
                 output_field=models.BooleanField(),
                 default=V(False),
             ),
