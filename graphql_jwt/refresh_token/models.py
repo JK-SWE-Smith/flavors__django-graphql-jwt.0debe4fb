@@ -55,14 +55,9 @@ class AbstractRefreshToken(models.Model):
         return jwt_settings.JWT_REFRESH_EXPIRED_HANDLER(orig_iat, request)
 
     def revoke(self, request=None):
+        """TODO: Implement this function"""
         self.revoked = timezone.now()
         self.save(update_fields=["revoked"])
-
-        signals.refresh_token_revoked.send(
-            sender=AbstractRefreshToken,
-            request=request,
-            refresh_token=self,
-        )
 
     def reuse(self, request=None):
         self.token = ""
