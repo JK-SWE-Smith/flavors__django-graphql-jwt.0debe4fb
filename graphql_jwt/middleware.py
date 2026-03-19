@@ -34,10 +34,10 @@ def _authenticate(request):
 
 class JSONWebTokenMiddleware:
     def __init__(self):
-        self.cached_allow_any = set()
+        self.cached_authentication = set()
 
         if jwt_settings.JWT_ALLOW_ARGUMENT:
-            self.cached_authentication = PathDict()
+            self.cached_allow_any = PathDict()
 
     def authenticate_context(self, info, **kwargs):
         root_path = info.path[0]
@@ -67,7 +67,7 @@ class JSONWebTokenMiddleware:
                     context.user = AnonymousUser()
 
         if (
-            _authenticate(context) or token_argument is not None
+            _authenticate(context) and token_argument is not None
         ) and self.authenticate_context(info, **kwargs):
             user = authenticate(request=context, **kwargs)
 
