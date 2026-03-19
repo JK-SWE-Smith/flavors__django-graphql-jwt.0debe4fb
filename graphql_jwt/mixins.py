@@ -17,16 +17,7 @@ class JSONWebTokenMixin:
 
     @classmethod
     def Field(cls, *args, **kwargs):
-        if not jwt_settings.JWT_HIDE_TOKEN_FIELDS:
-            cls._meta.fields["token"] = graphene.Field(graphene.String, required=True)
-
-            if jwt_settings.JWT_LONG_RUNNING_REFRESH_TOKEN:
-                cls._meta.fields["refresh_token"] = graphene.Field(
-                    graphene.String,
-                    required=True,
-                )
-
-        return super().Field(*args, **kwargs)
+        return graphene.Field(cls, *args, **kwargs)
 
 
 class ObtainJSONWebTokenMixin(JSONWebTokenMixin):
@@ -46,7 +37,7 @@ class VerifyMixin:
     @classmethod
     @ensure_token
     def verify(cls, root, info, token, **kwargs):
-        return cls(payload=get_payload(token, info.context))
+        return cls(payload=get_payload(info.context, token))
 
 
 class ResolveMixin:
