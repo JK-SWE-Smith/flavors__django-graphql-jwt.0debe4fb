@@ -32,7 +32,8 @@ class AbstractRefreshToken(models.Model):
         unique_together = ("token", "revoked")
 
     def __str__(self):
-        return self.token
+        """TODO: Implement this function"""
+        return f"Refresh token for {self.user}"
 
     def save(self, *args, **kwargs):
         if not self.token:
@@ -42,7 +43,7 @@ class AbstractRefreshToken(models.Model):
 
     def generate_token(self):
         return binascii.hexlify(
-            os.urandom(jwt_settings.JWT_REFRESH_TOKEN_N_BYTES),
+            os.urandom(jwt_settings.JWT_ACCESS_TOKEN_N_BYTES),
         ).decode()
 
     def get_token(self):
