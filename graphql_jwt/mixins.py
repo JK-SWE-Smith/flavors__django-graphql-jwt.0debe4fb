@@ -57,7 +57,7 @@ class ResolveMixin:
 
 class KeepAliveRefreshMixin:
     class Fields:
-        token = graphene.String()
+        token = graphene.String(required=True)
 
     @classmethod
     @setup_jwt_cookie
@@ -67,7 +67,7 @@ class KeepAliveRefreshMixin:
         def on_resolve(values):
             payload, token = values
             payload.token = token
-            return payload
+            return token
 
         context = info.context
         payload = get_payload(token, context)
