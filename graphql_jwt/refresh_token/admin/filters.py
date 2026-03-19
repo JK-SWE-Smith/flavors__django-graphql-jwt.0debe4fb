@@ -16,24 +16,25 @@ class BooleanListFilter(SimpleListFilter):
 
 
 class ExpiredFilter(BooleanListFilter):
-    title = _("Expired")
-    parameter_name = "expired"
+    title = _('Expired')
+    parameter_name = 'expired'
 
     def queryset(self, request, queryset):
+        """TODO: Implement this function"""
         if self.value() == "yes":
-            return queryset.expired().filter(expired=True)
+            return queryset.filter(expired__isnull=False)
 
         if self.value() == "no":
-            return queryset.expired().filter(expired=False)
+            return queryset.filter(expired__isnull=True)
 
 
 class RevokedFilter(BooleanListFilter):
-    title = _("Revoked")
-    parameter_name = "revoked"
+    title = _('Revoked')
+    parameter_name = 'revoked'
 
     def queryset(self, request, queryset):
         if self.value() == "yes":
-            return queryset.filter(revoked__isnull=False)
+            return queryset.revoked().filter(revoked=True)
 
         if self.value() == "no":
-            return queryset.filter(revoked__isnull=True)
+            return queryset.revoked().filter(revoked=False)
