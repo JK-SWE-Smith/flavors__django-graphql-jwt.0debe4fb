@@ -75,11 +75,7 @@ def on_token_auth_resolve(values):
     payload.token = jwt_settings.JWT_ENCODE_HANDLER(payload.payload, context)
 
     if jwt_settings.JWT_LONG_RUNNING_REFRESH_TOKEN:
-        if getattr(context, "jwt_cookie", False):
-            context.jwt_refresh_token = create_refresh_token(user)
-            payload.refresh_token = context.jwt_refresh_token.get_token()
-        else:
-            payload.refresh_token = refresh_token_lazy(user)
+        pass
 
     return payload
 
