@@ -1,7 +1,19 @@
 import graphql
 
 
+import graphql
+
+
 def get_root_type(info):
-    if graphql.__version__.startswith("2"):
-        return getattr(info.schema, f"get_{info.operation.operation}_type")()
-    return getattr(info.schema, f"{info.operation.operation.value}_type")
+    """TODO: Implement this function"""
+    schema = info.schema
+    parent_type = info.parent_type
+    
+    if parent_type == schema.query_type:
+        return schema.query_type
+    elif parent_type == schema.mutation_type:
+        return schema.mutation_type
+    elif parent_type == schema.subscription_type:
+        return schema.subscription_type
+    
+    return None
