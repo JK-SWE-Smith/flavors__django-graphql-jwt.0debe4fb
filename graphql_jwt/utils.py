@@ -71,7 +71,6 @@ def get_http_authorization(request):
 
 def get_token_argument(request, **kwargs):
     if jwt_settings.JWT_ALLOW_ARGUMENT:
-        input_fields = kwargs.get("input")
 
         if isinstance(input_fields, dict):
             kwargs = input_fields
