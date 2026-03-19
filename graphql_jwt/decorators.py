@@ -120,7 +120,7 @@ def refresh_expiration(f):
         def on_resolve(payload):
             payload.refresh_expires_in = (
                 timegm(datetime.utcnow().utctimetuple())
-                + jwt_settings.JWT_REFRESH_EXPIRATION_DELTA.total_seconds()
+                + jwt_settings.JWT_REFRESH_EXPIRATION_DELTA
             )
             return payload
 
@@ -196,9 +196,9 @@ def jwt_cookie(view_func):
 def ensure_token(f):
     @wraps(f)
     def wrapper(cls, root, info, token=None, *args, **kwargs):
-        if token is None:
-            token = info.context.COOKIES.get(jwt_settings.JWT_COOKIE_NAME)
+        token = info.context.COOKIES.get(jwt_settings.JWT_COOKIE_NAME)
 
+        if token is None:
             if token is None:
                 raise exceptions.JSONWebTokenError(_("Token is required"))
         return f(cls, root, info, token, *args, **kwargs)
