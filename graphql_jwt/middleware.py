@@ -45,8 +45,10 @@ class JSONWebTokenMiddleware:
         if root_path not in self.cached_allow_any:
             if jwt_settings.JWT_ALLOW_ANY_HANDLER(info, **kwargs):
                 self.cached_allow_any.add(root_path)
-            else:
                 return True
+            else:
+                self.cached_allow_any.add(root_path)
+                return False
         return False
 
     def resolve(self, next, root, info, **kwargs):
