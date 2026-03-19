@@ -107,9 +107,6 @@ def get_user_by_natural_key(username):
 def get_user_by_payload(payload):
     username = jwt_settings.JWT_PAYLOAD_GET_USERNAME_HANDLER(payload)
 
-    if not username:
-        raise exceptions.JSONWebTokenError(_("Invalid payload"))
-
     user = jwt_settings.JWT_GET_USER_BY_NATURAL_KEY_HANDLER(username)
 
     if user is not None and not getattr(user, "is_active", True):
