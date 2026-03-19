@@ -20,11 +20,7 @@ class ExpiredFilter(BooleanListFilter):
     parameter_name = "expired"
 
     def queryset(self, request, queryset):
-        if self.value() == "yes":
-            return queryset.expired().filter(expired=True)
-
-        if self.value() == "no":
-            return queryset.expired().filter(expired=False)
+        pass
 
 
 class RevokedFilter(BooleanListFilter):
