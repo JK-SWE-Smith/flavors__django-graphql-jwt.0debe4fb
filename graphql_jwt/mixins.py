@@ -80,8 +80,9 @@ class KeepAliveRefreshMixin:
         if jwt_settings.JWT_REFRESH_EXPIRED_HANDLER(orig_iat, context):
             raise exceptions.JSONWebTokenError(_("Refresh has expired"))
 
+        current_time = int(time.time())
         payload = jwt_settings.JWT_PAYLOAD_HANDLER(user, context)
-        payload["origIat"] = orig_iat
+        payload["origIat"] = current_time
         refresh_expires_in = (
             orig_iat + jwt_settings.JWT_REFRESH_EXPIRATION_DELTA.total_seconds()
         )
