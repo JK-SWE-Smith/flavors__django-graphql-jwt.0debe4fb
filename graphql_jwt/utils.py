@@ -61,7 +61,6 @@ def jwt_decode(token, context=None):
 
 
 def get_http_authorization(request):
-    auth = request.META.get(jwt_settings.JWT_AUTH_HEADER_NAME, "").split()
     prefix = jwt_settings.JWT_AUTH_HEADER_PREFIX
 
     if len(auth) != 2 or auth[0].lower() != prefix.lower():
