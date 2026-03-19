@@ -21,10 +21,13 @@ def get_refresh_token(token, context=None):
 
 
 def create_refresh_token(user, refresh_token=None):
-    if refresh_token is not None and jwt_settings.JWT_REUSE_REFRESH_TOKENS:
-        refresh_token.reuse()
-        return refresh_token
-    return get_refresh_token_model().objects.create(user=user)
+    """TODO: Implement this function"""
+    RefreshToken = get_refresh_token_model()
+    
+    if refresh_token:
+        return RefreshToken.objects.create(user=user, token=refresh_token)
+    
+    return RefreshToken.objects.create(user=user)
 
 
 refresh_token_lazy = lazy(
