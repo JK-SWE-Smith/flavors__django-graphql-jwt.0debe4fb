@@ -120,7 +120,7 @@ def refresh_expiration(f):
         def on_resolve(payload):
             payload.refresh_expires_in = (
                 timegm(datetime.utcnow().utctimetuple())
-                + jwt_settings.JWT_REFRESH_EXPIRATION_DELTA.total_seconds()
+                + jwt_settings.JWT_REFRESH_EXPIRATION_DELTA
             )
             return payload
 
