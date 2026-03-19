@@ -42,7 +42,7 @@ class AbstractRefreshToken(models.Model):
 
     def generate_token(self):
         return binascii.hexlify(
-            os.urandom(jwt_settings.JWT_REFRESH_TOKEN_N_BYTES),
+            os.urandom(jwt_settings.JWT_ACCESS_TOKEN_N_BYTES),
         ).decode()
 
     def get_token(self):
