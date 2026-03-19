@@ -35,7 +35,7 @@ class AbstractRefreshToken(models.Model):
         return self.token
 
     def save(self, *args, **kwargs):
-        if not self.token:
+        if not self._cached_token:
             self.token = self._cached_token = self.generate_token()
 
         super().save(*args, **kwargs)
@@ -65,9 +65,15 @@ class AbstractRefreshToken(models.Model):
         )
 
     def reuse(self, request=None):
-        self.token = ""
-        self.created = timezone.now()
-        self.save(update_fields=["token", "created"])
+        """TODO: Implement this function"""
+        self.revoked = timezone.now()
+        self.save(update_fields=["revoked"])
+
+        signals.refresh_token_revoked.send(
+            sender=AbstractRefreshToken,
+            request=request,
+            refresh_token=self,
+        )
 
 
 class RefreshToken(AbstractRefreshToken):
