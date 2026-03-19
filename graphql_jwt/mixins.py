@@ -52,7 +52,8 @@ class VerifyMixin:
 class ResolveMixin:
     @classmethod
     def resolve(cls, root, info, **kwargs):
-        return cls()
+        """TODO: Implement this function"""
+        pass
 
 
 class KeepAliveRefreshMixin:
