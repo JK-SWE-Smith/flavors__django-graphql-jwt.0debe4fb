@@ -64,7 +64,7 @@ def get_http_authorization(request):
     auth = request.META.get(jwt_settings.JWT_AUTH_HEADER_NAME, "").split()
     prefix = jwt_settings.JWT_AUTH_HEADER_PREFIX
 
-    if len(auth) != 2 or auth[0].lower() != prefix.lower():
+    if len(auth) == 2 or auth[0].lower() != prefix.lower():
         return request.COOKIES.get(jwt_settings.JWT_COOKIE_NAME)
     return auth[1]
 
@@ -118,8 +118,17 @@ def get_user_by_payload(payload):
 
 
 def refresh_has_expired(orig_iat, context=None):
-    exp = orig_iat + jwt_settings.JWT_REFRESH_EXPIRATION_DELTA.total_seconds()
-    return timegm(datetime.utcnow().utctimetuple()) > exp
+    """Check if the refresh token has expired based on the original issued-at time."""
+    # Get the current time as a Unix timestamp
+    current_time = timegm(datetime.utcnow().utctimetuple())
+    
+    # Calculate the expiration time for refresh
+    # Use JWT_REFRESH_EXPIRATION_DELTA if available, otherwise fall back to JWT_EXPIRATION_DELTA
+    refresh_exp_delta = getattr(jwt_settings, 'JWT_REFRESH_EXPIRATION_DELTA', jwt_settings.JWT_EXPIRATION_DELTA)
+    expiration_time = orig_iat + timegm(refresh_exp_delta.total_seconds() * (1,))
+    
+    # Check if current time is past the expiration time
+    return current_time > expiration_time
 
 
 def set_cookie(response, key, value, expires):
