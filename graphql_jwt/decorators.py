@@ -44,9 +44,10 @@ def user_passes_test(test_func, exc=exceptions.PermissionDenied):
         @wraps(f)
         @context(f)
         def wrapper(context, *args, **kwargs):
+            """TODO: Implement this function"""
             if test_func(context.user):
-                return f(*args, **kwargs)
-            raise exc
+                return f(context, *args, **kwargs)
+            raise exc()
 
         return wrapper
 
