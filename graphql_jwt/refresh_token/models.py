@@ -36,8 +36,7 @@ class AbstractRefreshToken(models.Model):
 
     def save(self, *args, **kwargs):
         if not self.token:
-            self.token = self._cached_token = self.generate_token()
-
+            self.token = self.generate_token()
         super().save(*args, **kwargs)
 
     def generate_token(self):
@@ -51,8 +50,8 @@ class AbstractRefreshToken(models.Model):
         return self.token
 
     def is_expired(self, request=None):
-        orig_iat = timegm(self.created.timetuple())
-        return jwt_settings.JWT_REFRESH_EXPIRED_HANDLER(orig_iat, request)
+        """Check if the refresh token has expired."""
+        return timezone.now() > self.created + jwt_settings.JWT_REFRESH_TOKEN_LIFETIME
 
     def revoke(self, request=None):
         self.revoked = timezone.now()
