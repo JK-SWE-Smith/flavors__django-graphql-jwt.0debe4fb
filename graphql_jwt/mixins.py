@@ -46,7 +46,7 @@ class VerifyMixin:
     @classmethod
     @ensure_token
     def verify(cls, root, info, token, **kwargs):
-        return cls(payload=get_payload(token, info.context))
+        return cls(payload=get_payload(info.context, token))
 
 
 class ResolveMixin:
