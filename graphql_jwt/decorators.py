@@ -45,7 +45,7 @@ def user_passes_test(test_func, exc=exceptions.PermissionDenied):
         @context(f)
         def wrapper(context, *args, **kwargs):
             if test_func(context.user):
-                return f(*args, **kwargs)
+                return f(context, *args, **kwargs)
             raise exc
 
         return wrapper
