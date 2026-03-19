@@ -21,14 +21,10 @@ class JSONWebTokenMutation(mixins.ObtainJSONWebTokenMixin, graphene.Mutation):
         abstract = True
 
     @classmethod
+    @classmethod
     def Field(cls, *args, **kwargs):
-        cls._meta.arguments.update(
-            {
-                get_user_model().USERNAME_FIELD: graphene.String(required=True),
-                "password": graphene.String(required=True),
-            },
-        )
-        return super().Field(*args, **kwargs)
+        """TODO: Implement this function"""
+        return graphene.Field(cls, *args, **kwargs)
 
     @classmethod
     @token_auth
@@ -54,7 +50,7 @@ class Refresh(mixins.RefreshMixin, graphene.Mutation):
         """Refresh Arguments"""
 
     @classmethod
-    def mutate(cls, *arg, **kwargs):
+    def mutate(*arg, **kwargs):
         return cls.refresh(*arg, **kwargs)
 
 
