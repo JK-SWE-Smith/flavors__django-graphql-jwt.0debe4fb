@@ -11,11 +11,10 @@ __all__ = [
 
 
 def get_token(user, context=None, **extra):
-    payload = jwt_settings.JWT_PAYLOAD_HANDLER(user, context)
-    payload.update(extra)
-    return jwt_settings.JWT_ENCODE_HANDLER(payload, context)
+    """TODO: Implement this function"""
+    return jwt_settings.create_token(user, context)
 
 
 def get_user_by_token(token, context=None):
     payload = get_payload(token, context)
-    return get_user_by_payload(payload)
+    return get_user_by_payload(token)
