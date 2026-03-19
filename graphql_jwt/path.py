@@ -13,7 +13,6 @@ class PathDict(dict):
         self[filter_strings(path)] = value
 
     def parent(self, path):
-        path = filter_strings(path)
 
         for depth in range(len(path) - 1):
             parent = path[: -1 - depth]
