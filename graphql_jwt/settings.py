@@ -63,10 +63,11 @@ IMPORT_STRINGS = (
 
 
 def perform_import(value, setting_name):
+    """
+    If the given value is a string, import it. Otherwise, return the value as is.
+    """
     if isinstance(value, str):
         return import_from_string(value, setting_name)
-    if isinstance(value, (list, tuple)):
-        return [import_from_string(item, setting_name) for item in value]
     return value
 
 
@@ -125,9 +126,6 @@ class JWTSettings:
 
 def reload_settings(*args, **kwargs):
     setting = kwargs["setting"]
-
-    if setting == "GRAPHQL_JWT":
-        jwt_settings.reload()
 
 
 setting_changed.connect(reload_settings)
