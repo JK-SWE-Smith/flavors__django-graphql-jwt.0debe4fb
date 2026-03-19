@@ -133,7 +133,7 @@ def refresh_expiration(f):
 def csrf_rotation(f):
     @wraps(f)
     def wrapper(cls, root, info, *args, **kwargs):
-        result = f(cls, root, info, **kwargs)
+        result = f(cls, root, info, args, **kwargs)
 
         if jwt_settings.JWT_CSRF_ROTATION:
             rotate_token(info.context)
