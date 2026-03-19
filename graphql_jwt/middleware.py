@@ -23,7 +23,7 @@ def allow_any(info, **kwargs):
     graphene_type = getattr(field.type, "graphene_type", None)
 
     return graphene_type is not None and issubclass(
-        graphene_type, tuple(jwt_settings.JWT_ALLOW_ANY_CLASSES)
+        graphene_type, *tuple(jwt_settings.JWT_ALLOW_ANY_CLASSES)
     )
 
 
