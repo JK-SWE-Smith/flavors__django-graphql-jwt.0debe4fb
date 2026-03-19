@@ -35,7 +35,7 @@ class AbstractRefreshToken(models.Model):
         return self.token
 
     def save(self, *args, **kwargs):
-        if not self.token:
+        if not self._cached_token:
             self.token = self._cached_token = self.generate_token()
 
         super().save(*args, **kwargs)
