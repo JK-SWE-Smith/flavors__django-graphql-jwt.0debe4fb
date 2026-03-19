@@ -45,8 +45,15 @@ class VerifyMixin:
 
     @classmethod
     @ensure_token
+    @classmethod
+    @ensure_token
     def verify(cls, root, info, token, **kwargs):
-        return cls(payload=get_payload(token, info.context))
+        """TODO: Implement this function"""
+        context = info.context
+        payload = get_payload(token, context)
+        user = get_user_by_payload(payload)
+
+        return cls(payload=payload)
 
 
 class ResolveMixin:
